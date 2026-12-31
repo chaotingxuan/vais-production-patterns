@@ -34,7 +34,7 @@ Teams coming from self-managed Elasticsearch or Apache Solr often ask whether a 
 
 Google Cloud Agent Search works differently. Ingestion decouples the **managed document store** from **live search serving** through asynchronous indexing queues:
 
-![Figure 1: Hybrid Ingestion Write Paths vs. Asynchronous Indexing and Serving](diagrams/part2_hybrid_ingestion_pipeline.png)
+![Figure 1: Hybrid Ingestion Write Paths vs. Asynchronous Indexing and Serving](../diagrams/part2_hybrid_ingestion_pipeline.png)
 *Figure 1: Bulk (`ImportDocuments`) and streaming (`UpdateDocument` / `DeleteDocument`) write paths both commit to the Managed Document Store and drain through shared asynchronous indexing workers into the Live Search Index.*
 
 Two architectural consequences flow directly from this model:

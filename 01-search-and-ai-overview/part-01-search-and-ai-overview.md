@@ -38,7 +38,7 @@ Discovery Engine `v1` exposes three ways to generate AI Overviews:
 | `ConversationalSearchService` `:answer` (`AnswerQuery`) | Decoupled second call after `:search` | `answerGenerationSpec.promptSpec.preamble` | **Production web and mobile apps:** render search links in ~200 ms, then load the AI Overview asynchronously with top-level `groundingSpec` and multi-turn history (`maxRephraseSteps` up to 5). |
 | `ConversationalSearchService` `:streamAnswer` (`StreamAnswerQuery`) | Server-streaming JSON array (`[{...}, {...}]`) after `:search` | `answerGenerationSpec.promptSpec.preamble` | **Lowest perceived latency:** stream tokens progressively into the AI Overview card immediately after Step 1 search finishes (note: `:streamAnswer` enforces `maxRephraseSteps <= 1`). |
 
-![Figure 1: Two-Step Zero-Double-Billing Search and AI Overview Flow](diagrams/part1_two_step_search_answer.png)
+![Figure 1: Two-Step Zero-Double-Billing Search and AI Overview Flow](../diagrams/part1_two_step_search_answer.png)
 *Figure 1: Decoupled two-step `:search` to `:answer` / `:streamAnswer` flow reusing persisted search results via `session` and `queryId` without duplicate Search billing.*
 
 ### Three Wire-Schema Details Most Teams Miss on `:answer`

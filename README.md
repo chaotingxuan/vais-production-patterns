@@ -43,9 +43,28 @@ Companion code repository for the 5-part Medium series **Google Cloud Agent Sear
 ### `tests/test_wire_contracts.py` — Shared Wire-Contract Suite
 - Validates every generated REST payload across all 5 modules (and automatically runs `google.protobuf.json_format.ParseDict(..., ignore_unknown_fields=False)` whenever `google-cloud-discoveryengine` is installed).
 
+### `skills/google-cloud-agent-search/` — Open-Standard Agent Skill (Antigravity, Claude Code, Codex, Gemini CLI)
+- Portable `agentskills.io` skill (`SKILL.md` + 5 lazy-loaded `references/*.md` playbooks + 4 standalone stdlib-only CLI validators in `scripts/`) that teaches AI coding agents to avoid common Discovery Engine `v1`/`v1beta` wire-contract pitfalls and run deterministic local checks (`audit_schema.py`, `validate_formula.py`, `check_import_plan.py`, `check_wire_payload.py`).
+
+#### Install the Agent Skill in Your Coding Tool
+```bash
+# Install across Antigravity, Claude Code, Codex, Gemini CLI, Cursor, or Copilot
+npx skills add chaotingxuan/vais-production-patterns
+
+# Or target a specific agent
+npx skills add chaotingxuan/vais-production-patterns -a antigravity
+npx skills add chaotingxuan/vais-production-patterns -a claude-code
+npx skills add chaotingxuan/vais-production-patterns -a codex
+npx skills add chaotingxuan/vais-production-patterns -a gemini-cli
+
+# Or install manually into your project workspace:
+#   Antigravity / Codex / Gemini CLI / Cursor / Copilot -> .agents/skills/google-cloud-agent-search/
+#   Claude Code                                         -> .claude/skills/google-cloud-agent-search/
+```
+
 ---
 
-## Quick Start (Run All 5 Test Suites + Wire Contracts Locally)
+## Quick Start (Run All 5 Test Suites, Wire Contracts & Skill Verification Locally)
 
 ```bash
 for mod in \
@@ -58,8 +77,13 @@ for mod in \
   (cd "$mod" && python3 -m venv .venv && source .venv/bin/activate && pip install -q -r requirements.txt && pytest -v)
 done
 
+# Run Agent Skill structure, security & CLI validator tests (stdlib only)
+pytest -v tests/test_skill.py
+
 # Run shared wire-contract suite (strict protobuf descriptor verification via ParseDict)
-pip install -q -r requirements-dev.txt
+pip install -q -r requirements-dev.txt \
+  -r 03-production-proxy-dual-cache/requirements.txt \
+  -r 05-multilingual-fanout-gateway/requirements.txt
 STRICT_PROTO_CONTRACTS=1 pytest -v tests/test_wire_contracts.py
 ```
 

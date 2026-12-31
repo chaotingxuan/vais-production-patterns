@@ -61,7 +61,7 @@ If quotas are project-level, why partition by language at all? Four concrete eng
 
 Understanding why cross-lingual search fails in a single mixed pool requires looking at the multi-stage retrieval funnel:
 
-![Figure 1: Stage 1 Cross-Lingual Candidate Starvation in a Mixed-Language DataStore](diagrams/part5_stage1_cross_lingual_starvation.png)
+![Figure 1: Stage 1 Cross-Lingual Candidate Starvation in a Mixed-Language DataStore](../diagrams/part5_stage1_cross_lingual_starvation.png)
 *Figure 1: In a single mixed-language DataStore, monolingual documents score high on both lexical and dense channels while zero-lexical foreign documents absorb a steep Stage 1 penalty and are truncated before Stage 2 neural reranking.*
 
 Standard hybrid text search merges candidates from a lexical retrieval channel and a dense semantic vector channel with **no reserved quota for dense-only matches**. In Stage 1 lightweight scoring, candidates are scored using a multiplicative combination of lexical relevance and an embedding boost — and documents whose lexical score drops to near zero absorb a steep zero-lexical penalty before the candidate pool is truncated down to roughly **120–400 documents** (depending on DataStore/Engine type; see Part 3) for Stage 2 neural reranking.
@@ -77,7 +77,7 @@ When an English query runs against a mixed pool containing millions of English d
 
 You do not need an external translation API or a custom vector database to fix this. You can put a lightweight **Dual-Mode Serving Gateway** (with cached off-loop OAuth credentials and a single pooled `httpx.AsyncClient`) in front of a single Multi-DataStore Search Engine:
 
-![Figure 2: Language-Partitioned Multi-DataStore Engine with Dual-Mode Serving Gateway](diagrams/part5_dual_mode_fanout_gateway.png)
+![Figure 2: Language-Partitioned Multi-DataStore Engine with Dual-Mode Serving Gateway](../diagrams/part5_dual_mode_fanout_gateway.png)
 *Figure 2: Mode 1 prunes to a single partition at 1× cost; Mode 2 dispatches Query A (native) and Query B (non-native) in parallel and returns both streams back to the Dual-Mode Gateway for UI Separation or Weighted RRF.*
 
 ### Mode 1: In-Language Precision (85–90% of Traffic)

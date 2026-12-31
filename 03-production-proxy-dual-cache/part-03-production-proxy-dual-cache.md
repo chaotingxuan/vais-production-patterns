@@ -149,7 +149,7 @@ If someone edits a filter, replays Page 1's cursor onto Page 5, or flips `person
 
 In a live-events marketplace, event titles, descriptions, performers, and venues rarely change, while **minimum ticket price**, **seats remaining**, and **sold-out status** can change hundreds of times per minute during an on-sale surge.
 
-![Figure 1: Production Search Proxy and Dual-Cache Architecture](diagrams/part3_production_proxy_dual_cache.png)
+![Figure 1: Production Search Proxy and Dual-Cache Architecture](../diagrams/part3_production_proxy_dual_cache.png)
 *Figure 1: CDC dual-writes keep volatile price and inventory fresh in Redis Plane 1 (<50ms freshness, <5ms MGET hydration) while only semantic and filter edits write to Agent Search; the Read Path checks Plane 2 Surge Cache before calling Agent Search.*
 
 The write-path filter in `src/cdc_consumer.py` handles three production scenarios:

@@ -88,7 +88,7 @@ For pairwise comparisons (System A vs. System B), run **symmetric response-flipp
 
 In practice, teams can structure search tuning into four incremental stages, starting with the lowest-blast-radius changes and escalating to custom ranking only when measurable gaps remain:
 
-![Figure 1: Test-Driven Agent Search Evaluation and Optimization Loop](diagrams/part4_test_driven_optimization_loop.png)
+![Figure 1: Test-Driven Agent Search Evaluation and Optimization Loop](../diagrams/part4_test_driven_optimization_loop.png)
 *Figure 1: Each tuning stage, from synonym discovery to custom formulas, must pass pre-flight Schema/Formula guards and the global plus per-slice NDCG@10 and MRR@10 CI quality gate.*
 
 1. **`query_optimizer` (Synonyms and Query Expansion):** Fix vocabulary mismatches (slang, regional nicknames, abbreviations) via synonym Controls and `queryExpansionSpec` before touching weights.
