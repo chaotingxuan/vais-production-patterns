@@ -1,0 +1,98 @@
+[
+  {
+    "query_id": "q-head-01",
+    "query": "aurora symphony",
+    "slice": "head",
+    "origin_lat": 30.2672,
+    "origin_lon": -97.7431,
+    "expected_intent": "Primary national tour dates near Austin, TX prioritized over tribute acts"
+  },
+  {
+    "query_id": "q-head-02",
+    "query": "midnight jazz collective",
+    "slice": "head",
+    "origin_lat": 41.8781,
+    "origin_lon": -87.6298,
+    "expected_intent": "Headline arena shows prioritized by popularity and local proximity"
+  },
+  {
+    "query_id": "q-comp-01",
+    "query": "solstice quartet civic arena",
+    "slice": "compound",
+    "origin_lat": 42.3314,
+    "origin_lon": -83.0458,
+    "expected_intent": "Exact artist + venue match ranked #1 ahead of other tour cities"
+  },
+  {
+    "query_id": "q-comp-02",
+    "query": "northern lights ballet harbor theater",
+    "slice": "compound",
+    "origin_lat": 47.6062,
+    "origin_lon": -122.3321,
+    "expected_intent": "Exact performing arts show at named local venue"
+  },
+  {
+    "query_id": "q-mod-01",
+    "query": "concerts in austin this weekend",
+    "slice": "intent_modifier",
+    "origin_lat": 30.2672,
+    "origin_lon": -97.7431,
+    "expected_intent": "Upcoming Austin live music events within 100 miles"
+  },
+  {
+    "query_id": "q-mod-02",
+    "query": "family comedy shows chicago",
+    "slice": "intent_modifier",
+    "origin_lat": 41.8781,
+    "origin_lon": -87.6298,
+    "expected_intent": "Family-friendly comedy shows in metro Chicago"
+  },
+  {
+    "query_id": "q-amb-01",
+    "query": "cheap",
+    "slice": "ambiguity",
+    "origin_lat": 30.2672,
+    "origin_lon": -97.7431,
+    "expected_intent": "Affordable local events rather than zero-result over-filtering"
+  },
+  {
+    "query_id": "q-amb-02",
+    "query": "live tonight",
+    "slice": "ambiguity",
+    "origin_lat": 40.7128,
+    "origin_lon": -74.006,
+    "expected_intent": "Near-term local events across music, comedy, and sports"
+  },
+  {
+    "query_id": "q-typo-01",
+    "query": "auorra symphny",
+    "slice": "typo",
+    "origin_lat": 30.2672,
+    "origin_lon": -97.7431,
+    "expected_intent": "Spell-corrected retrieval of Aurora Symphony tour dates"
+  },
+  {
+    "query_id": "q-typo-02",
+    "query": "indie festval chciago",
+    "slice": "typo",
+    "origin_lat": 41.8781,
+    "origin_lon": -87.6298,
+    "expected_intent": "Chicago indie festival listings recovered via typo tolerance"
+  },
+  {
+    "query_id": "q-sup-01",
+    "query": "how to download my mobile pass",
+    "slice": "support_intent",
+    "origin_lat": 30.2672,
+    "origin_lon": -97.7431,
+    "expected_intent": "Help center instructions for mobile pass transfer/download"
+  },
+  {
+    "query_id": "q-sup-02",
+    "query": "refund policy rescheduled show",
+    "slice": "support_intent",
+    "origin_lat": 40.7128,
+    "origin_lon": -74.006,
+    "expected_intent": "Support article explaining rescheduled event refund eligibility"
+  }
+]

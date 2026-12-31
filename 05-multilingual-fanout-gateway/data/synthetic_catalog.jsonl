@@ -1,0 +1,6 @@
+{"id": "book-en-001", "structData": {"title": "Designing Reliable Distributed Systems", "language_code": "en", "author": "A. Rivera", "category": "Computer Science", "pages": 412}}
+{"id": "book-en-002", "structData": {"title": "Consensus Protocols in Practice", "language_code": "en", "author": "M. Chen", "category": "Computer Science", "pages": 328}}
+{"id": "book-es-001", "structData": {"title": "Fiabilidad en Sistemas Distribuidos Modernos", "language_code": "es", "author": "C. Morales", "category": "Computer Science", "pages": 390}}
+{"id": "book-fr-001", "structData": {"title": "Architecture des Systemes Distribues Resilients", "language_code": "fr", "author": "L. Dubois", "category": "Computer Science", "pages": 356}}
+{"id": "book-de-001", "structData": {"title": "Zuverlaessigkeit Verteilter Datensysteme", "language_code": "de", "author": "H. Weber", "category": "Computer Science", "pages": 440}}
+{"id": "book-zh-001", "structData": {"title": "分布式系统可靠性工程实践", "language_code": "zh", "author": "W. Lin", "category": "Computer Science", "pages": 380}}

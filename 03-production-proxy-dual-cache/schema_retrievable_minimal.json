@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "description": "Minimal-retrievable Google Cloud Agent Search schema for a pure Ranked-IDs proxy. WARNING: On structured DataStores, managed AI Overviews (summarySpec / :answer) read directly from retrievable=true fields in structData. Keep title and description retrievable=true if this same DataStore serves managed AI Overviews; mark all display text retrievable=false ONLY on pure Ranked-IDs DataStores without managed summaries. Top-level numeric fields referenced as c.<field> in RANK_BY_FORMULA must always remain retrievable=true.",
+  "properties": {
+    "title": {
+      "type": "string",
+      "keyPropertyMapping": "title",
+      "retrievable": true,
+      "description": "Kept retrievable=true when serving managed AI Overviews on this DataStore; set false ONLY on pure Ranked-IDs stores without summarySpec/:answer."
+    },
+    "entity_type": {
+      "type": "string",
+      "indexable": true,
+      "searchable": false,
+      "retrievable": true
+    },
+    "venue_name": {
+      "type": "string",
+      "indexable": true,
+      "searchable": true,
+      "retrievable": false,
+      "weight": "high"
+    },
+    "city": {
+      "type": "string",
+      "indexable": true,
+      "searchable": true,
+      "retrievable": false,
+      "weight": "high"
+    },
+    "genre": {
+      "type": "string",
+      "indexable": true,
+      "searchable": true,
+      "retrievable": false
+    },
+    "description": {
+      "type": "string",
+      "keyPropertyMapping": "description",
+      "retrievable": true,
+      "description": "Kept retrievable=true when serving managed AI Overviews; set false ONLY on pure Ranked-IDs stores without managed summaries."
+    },
+    "event_start_epoch": {
+      "type": "integer",
+      "indexable": true,
+      "retrievable": true
+    },
+    "popularity_score": {
+      "type": "number",
+      "indexable": true,
+      "retrievable": true,
+      "description": "Kept retrievable=true so RANK_BY_FORMULA expressions can reference c.popularity_score."
+    }
+  }
+}
