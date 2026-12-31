@@ -44,7 +44,7 @@ Companion code repository for the 5-part Medium series **Google Cloud Agent Sear
 - Validates every generated REST payload across all 5 modules (and automatically runs `google.protobuf.json_format.ParseDict(..., ignore_unknown_fields=False)` whenever `google-cloud-discoveryengine` is installed).
 
 ### `skills/google-cloud-agent-search/` — Open-Standard Agent Skill (Antigravity, Claude Code, Codex, Gemini CLI)
-- Portable `agentskills.io` skill (`SKILL.md` + 5 lazy-loaded `references/*.md` playbooks + 4 standalone stdlib-only CLI validators in `scripts/`) that teaches AI coding agents to avoid common Discovery Engine `v1`/`v1beta` wire-contract pitfalls and run deterministic local checks (`audit_schema.py`, `validate_formula.py`, `check_import_plan.py`, `check_wire_payload.py`).
+- Portable [`agentskills.io`](https://agentskills.io) skill (`SKILL.md` + 5 lazy-loaded `references/*.md` playbooks + 4 standalone Python stdlib CLI validators in `scripts/`) that helps AI coding tools generate wire-accurate Discovery Engine `v1` / `v1beta` code and run deterministic local checks with zero third-party dependencies and zero network calls.
 
 #### Install the Agent Skill in Your Coding Tool
 ```bash
@@ -56,10 +56,44 @@ npx skills add chaotingxuan/vais-production-patterns -a antigravity
 npx skills add chaotingxuan/vais-production-patterns -a claude-code
 npx skills add chaotingxuan/vais-production-patterns -a codex
 npx skills add chaotingxuan/vais-production-patterns -a gemini-cli
+```
 
-# Or install manually into your project workspace:
-#   Antigravity / Codex / Gemini CLI / Cursor / Copilot -> .agents/skills/google-cloud-agent-search/
-#   Claude Code                                         -> .claude/skills/google-cloud-agent-search/
+Prefer a manual install without `npx`? Clone this repo and copy `skills/google-cloud-agent-search/` into your project (or user-global) skills directory:
+- **Antigravity / Codex / Gemini CLI / Cursor / Copilot**: `.agents/skills/google-cloud-agent-search/`
+- **Claude Code**: `.claude/skills/google-cloud-agent-search/`
+
+#### Using the Agent Skill
+- **Automatic activation**: Once installed, your coding agent reads `SKILL.md` automatically whenever your prompt involves Google Cloud Agent Search / Discovery Engine `v1`/`v1beta` APIs, `:search`/`:answer`, `ImportDocuments`, `UpdateDocument`, JSON Schema design, `RANK_BY_FORMULA`, or multilingual DataStore provisioning.
+- **Explicit invocation**: You can also trigger it directly in a prompt (for example, *"Use the `google-cloud-agent-search` skill to..."* or `/google-cloud-agent-search` in tools that support slash-skill commands).
+- **Progressive disclosure**: To keep context lean, `SKILL.md` stays compact (~100 lines) and instructs the agent to load only the specific `references/01..05` playbook needed for your current task, then run the matching `scripts/*.py` validator before finishing.
+
+**Example Prompts to Try**
+- *"Use the `google-cloud-agent-search` skill to build a decoupled two-step `:search` → `:streamAnswer` client with UTF-8 byte-offset citations and no double LLM billing."*
+- *"Audit `schema.json` against Discovery Engine `v1` quotas, `keyPropertyMapping`, `embedding_vector` dimensions, and `c.popularity_score` ranking coupling."*
+- *"Check this `RANK_BY_FORMULA` expression for rank-polarity inversions and small-pool `rr()` compression before we deploy it."*
+- *"Design a hybrid BigQuery `ImportDocuments` + streaming `UpdateDocument` pipeline (or 5-step in-place schema reset) and validate the ingestion plan."*
+- *"Generate `/v1beta/` `CreateDataStore` + `/v1/` `CreateEngine` payloads for a 6-language fan-out gateway using numeric project numbers."*
+
+#### Run the 4 Skill Validators Directly (Local Dev or CI/CD)
+All four scripts under `skills/google-cloud-agent-search/scripts/` run standalone using Python 3.10+ stdlib only (pass `--json` for CI gates; exit `0` = pass, `1` = validation error):
+
+```bash
+SKILL_DIR="skills/google-cloud-agent-search"
+
+# 1. Audit a Discovery Engine v1 JSON Schema + custom formula signal coupling
+python3 "$SKILL_DIR/scripts/audit_schema.py" path/to/schema.json --formula-fields c.popularity_score --json
+
+# 2. Validate a RANK_BY_FORMULA expression (use -e for leading '-' expressions, or '-' for stdin)
+python3 "$SKILL_DIR/scripts/validate_formula.py" \
+  -e "1.0 * rr(-1.0 * default_rank, 2.0) + 0.05 * fill_nan(c.popularity_score, 0.0)" --pool-size 20 --json
+
+# 3. Validate BigQuery/GCS/Inline ImportDocuments, UpdateDocument, or 5-step schema reset plans
+python3 "$SKILL_DIR/scripts/check_import_plan.py" path/to/ingestion_plan.json --json
+
+# 4. Validate REST wire payloads (adds full protobuf ParseDict checks when google-cloud-discoveryengine is installed;
+#    pass --strict-proto in CI to fail closed if the SDK is missing)
+python3 "$SKILL_DIR/scripts/check_wire_payload.py" --endpoint search path/to/search_payload.json --strict-proto --json
+python3 "$SKILL_DIR/scripts/check_wire_payload.py" --endpoint create_datastore --api-version v1beta path/to/ds.json
 ```
 
 ---
