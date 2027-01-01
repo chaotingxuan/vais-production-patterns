@@ -198,5 +198,6 @@ You do **not** need to pass `relevanceScoreSpec.returnRelevanceScore` to inspect
 ## Next Steps
 
 - **Run the companion code:** Explore the metric utilities, V2 business-rule judge templates, schema auditor, AST-based `RANK_BY_FORMULA` guard, NDCG@10 + MRR@10 CI quality gate, synthetic query fixtures (`data/synthetic_golden_queries.json`), and `pytest` suite in [`vais-production-patterns/04-test-driven-agent-search/`](https://github.com/chaotingxuan/vais-production-patterns/tree/main/04-test-driven-agent-search).
+- **Test-drive your ranking formulas with our Agent Skill:** Bring Part 4's rigorous test-driven ranking approach directly into your IDE by installing the companion skill (`npx skills add chaotingxuan/vais-production-patterns -a antigravity`). Your AI coding assistant can instantly use `validate_formula.py` and the schema auditor to catch sign inversions, invalid embedding dimensions, and forbidden outer-array keys.
 - **Review the official docs:** Check the [Agent Search documentation](https://docs.cloud.google.com/generative-ai-app-builder/docs) and the [Discovery Engine REST API reference](https://docs.cloud.google.com/generative-ai-app-builder/docs/reference/rest).
 - **Continue the series:** Read **Part 5: Architecting Multilingual Agent Search at 400M+ Scale** to scale language-partitioned indexes and cross-lingual retrieval.
