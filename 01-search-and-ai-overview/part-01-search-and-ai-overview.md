@@ -1,6 +1,6 @@
 #### GOOGLE CLOUD AGENT SEARCH: PRODUCTION BEST PRACTICES · PART 1 OF 5
 
-# Google Cloud Agent Search + AI Overviews: API Patterns Beyond the Quickstart
+# Search + AI Overviews: API Patterns Beyond the Quickstart
 
 *Default quickstart code leaves major relevance, latency, and cost gains on the table. Here are the verified Discovery Engine `v1` patterns that help make Agent Search and AI Overviews fast, predictable, and cost-controlled in production.*
 
