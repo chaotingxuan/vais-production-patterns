@@ -5,7 +5,7 @@
 *Why high-traffic teams put a thin stateless facade in front of Agent Search on Gemini Enterprise Agent Platform, covering Ranked-IDs hydration, observed `nextPageToken` behavior, 3-tier pagination cliffs across Structured vs. Unstructured DataStores, async Redis dual-caching, and server-side FinOps switches.*
 
 > **Series: Google Cloud Agent Search: Production Best Practices**
-> - Part 1: Google Cloud Agent Search + AI Overviews: API Patterns Beyond the Quickstart
+> - Part 1: Search + AI Overviews: API Patterns Beyond the Quickstart
 > - Part 2: Hybrid Ingestion in Agent Search: Batch vs. Streaming Without Race Conditions
 > - **Part 3 (This Post): The Production Proxy Pattern for Agent Search: Pagination, Dual-Cache & FinOps**
 > - Part 4: Test-Driven Agent Search: Benchmarks, LLM Judges & Safe Rank Tuning

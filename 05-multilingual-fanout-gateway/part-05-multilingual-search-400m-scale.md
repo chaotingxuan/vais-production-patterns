@@ -5,7 +5,7 @@
 *Why a single multilingual DataStore degrades recall, morphology, and minority-language ranking at scale, and how language-partitioned DataStores with a dual-mode fanout gateway address all three.*
 
 > **Series: Google Cloud Agent Search: Production Best Practices**
-> - Part 1: Google Cloud Agent Search + AI Overviews: API Patterns Beyond the Quickstart
+> - Part 1: Search + AI Overviews: API Patterns Beyond the Quickstart
 > - Part 2: Hybrid Ingestion in Agent Search: Batch vs. Streaming Without Race Conditions
 > - Part 3: The Production Proxy Pattern for Agent Search: Pagination, Dual-Cache & FinOps
 > - Part 4: Test-Driven Agent Search: Benchmarks, LLM Judges & Safe Rank Tuning

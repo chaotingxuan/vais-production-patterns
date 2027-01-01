@@ -5,7 +5,7 @@
 *Why enterprise search catalogs break when teams treat bulk imports and real-time streaming as independent pipelines, covering real byte and file batch caps, `UpdateDocument` upsert behavior, the batch-overwrites-streaming race (and deleted-doc resurrection), single-document hotspot deferral, and history-preserving schema resets.*
 
 > **Series: Google Cloud Agent Search: Production Best Practices**
-> - Part 1: Google Cloud Agent Search + AI Overviews: API Patterns Beyond the Quickstart
+> - Part 1: Search + AI Overviews: API Patterns Beyond the Quickstart
 > - **Part 2 (This Post): Hybrid Ingestion in Agent Search: Batch vs. Streaming Without Race Conditions**
 > - Part 3: The Production Proxy Pattern for Agent Search: Pagination, Dual-Cache & FinOps
 > - Part 4: Test-Driven Agent Search: Benchmarks, LLM Judges & Safe Rank Tuning

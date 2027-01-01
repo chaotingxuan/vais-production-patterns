@@ -5,7 +5,7 @@
 *Default quickstart code leaves major relevance, latency, and cost gains on the table. Here are the verified Discovery Engine `v1` patterns that help make Agent Search and AI Overviews fast, predictable, and cost-controlled in production.*
 
 > **Series: Google Cloud Agent Search: Production Best Practices**
-> - **Part 1 (This Post): Google Cloud Agent Search + AI Overviews: API Patterns Beyond the Quickstart**
+> - **Part 1 (This Post): Search + AI Overviews: API Patterns Beyond the Quickstart**
 > - Part 2: Hybrid Ingestion in Agent Search: Batch vs. Streaming Without Race Conditions
 > - Part 3: The Production Proxy Pattern for Agent Search: Pagination, Dual-Cache & FinOps
 > - Part 4: Test-Driven Agent Search: Benchmarks, LLM Judges & Safe Rank Tuning
